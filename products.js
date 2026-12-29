@@ -48,6 +48,7 @@ const PRODUTOS = [
 ];
 
 const WHATSAPP_NUMERO = "5513997469317";
+const BACKEND_URL = "https://br-mariners-backend.santiago-mauricio81.workers.dev";
 
 function formatarPreco(valor) {
   return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -58,7 +59,7 @@ function linkWhatsApp(produto) {
   return `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(texto)}`;
 }
 
-function cardProduto(produto) {
+function cardProduto(produto, indice) {
   const imagemHtml = produto.imagem
     ? `<img src="${produto.imagem}" alt="${produto.nome}" loading="lazy">`
     : `<div class="produto-sem-foto">BR MARINERS</div>`;
@@ -68,7 +69,8 @@ function cardProduto(produto) {
       <div class="produto-info">
         <h3>${produto.nome}</h3>
         <p class="produto-preco">${formatarPreco(produto.preco)}</p>
-        <a class="produto-btn" href="${linkWhatsApp(produto)}" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+        <button class="produto-btn produto-btn-pagar" data-indice="${indice}">Pagar com Mercado Pago</button>
+        <a class="produto-btn produto-btn-whats" href="${linkWhatsApp(produto)}" target="_blank" rel="noopener">Pedir no WhatsApp</a>
       </div>
     </div>
   `;
@@ -79,8 +81,43 @@ function renderProdutos() {
     const categoria = grid.dataset.categoria;
     const lista =
       categoria === "todos" ? PRODUTOS : PRODUTOS.filter((p) => p.categoria === categoria);
-    grid.innerHTML = lista.map(cardProduto).join("");
+    grid.innerHTML = lista
+      .map((produto) => cardProduto(produto, PRODUTOS.indexOf(produto)))
+      .join("");
   });
 }
+
+async function pagarComMercadoPago(produto, botao) {
+  const textoOriginal = botao.textContent;
+  botao.disabled = true;
+  botao.textContent = "Gerando link...";
+  try {
+    const resp = await fetch(`${BACKEND_URL}/criar-pagamento`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ descricao: produto.nome, valor: produto.preco }),
+    });
+    const dados = await resp.json();
+    if (!resp.ok || !dados.link) {
+      throw new Error(dados.erro || "Não foi possível gerar o link de pagamento.");
+    }
+    window.open(dados.link, "_blank", "noopener");
+  } catch (erro) {
+    alert(
+      "Não deu pra gerar o pagamento agora. Pode pedir pelo WhatsApp que a gente fecha com você: " +
+        erro.message
+    );
+  } finally {
+    botao.disabled = false;
+    botao.textContent = textoOriginal;
+  }
+}
+
+document.addEventListener("click", (evento) => {
+  const botao = evento.target.closest(".produto-btn-pagar");
+  if (!botao) return;
+  const produto = PRODUTOS[Number(botao.dataset.indice)];
+  if (produto) pagarComMercadoPago(produto, botao);
+});
 
 document.addEventListener("DOMContentLoaded", renderProdutos);

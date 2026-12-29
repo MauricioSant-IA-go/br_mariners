@@ -244,17 +244,23 @@ img { max-width: 100%; display: block; }
 }
 .produto-preco { color: var(--olive-light); font-weight: 700; font-size: 0.95rem; margin: 0; }
 .produto-btn {
-  margin-top: auto;
+  margin-top: 0;
   text-align: center;
-  background: var(--whats);
   color: #fff;
   padding: 10px;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
   border-radius: var(--radius);
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
 }
+.produto-info .produto-btn:first-of-type { margin-top: auto; }
+.produto-btn-pagar { background: var(--olive); }
+.produto-btn-pagar:disabled { opacity: 0.6; cursor: wait; }
+.produto-btn-whats { background: var(--whats); }
 
 .arsenal-nota {
   text-align: center;
