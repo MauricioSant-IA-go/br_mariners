@@ -157,6 +157,22 @@ img { max-width: 100%; display: block; }
 .btn-primary { background: var(--olive); color: #0b0c09; }
 .btn-whats { background: var(--whats); color: #fff; }
 
+/* Sobre (banner "A garra do Brasil") */
+.sobre { padding: 70px 20px; max-width: 1200px; margin: 0 auto; }
+.sobre-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+  background: var(--panel);
+  border: 1px solid var(--olive-dark);
+  overflow: hidden;
+}
+.sobre-img { width: 100%; height: 100%; object-fit: cover; min-height: 280px; }
+.sobre-texto { padding: 32px 36px 32px 0; }
+.sobre-texto h2 { font-size: clamp(1.3rem, 2.6vw, 1.8rem); color: var(--tan); margin-bottom: 16px; }
+.sobre-texto p { color: var(--muted); margin-bottom: 22px; }
+
 /* Operações */
 .operacoes { padding: 80px 20px; max-width: 1200px; margin: 0 auto; }
 .section-title {
@@ -165,6 +181,7 @@ img { max-width: 100%; display: block; }
   color: var(--tan);
   margin-bottom: 10px;
 }
+.section-title-left { text-align: left; margin-bottom: 16px; }
 .section-sub {
   text-align: center;
   color: var(--muted);
@@ -193,6 +210,24 @@ img { max-width: 100%; display: block; }
 .catalogo { padding: 70px 20px; max-width: 1200px; margin: 0 auto; }
 .catalogo.alt { background: var(--bg-alt); max-width: none; }
 .catalogo.alt > * { max-width: 1200px; margin-left: auto; margin-right: auto; }
+
+/* Banner de categoria (foto real + descrição) */
+.categoria-banner {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 32px;
+  align-items: center;
+  margin-bottom: 44px;
+}
+.categoria-img {
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  object-fit: cover;
+  border: 1px solid var(--olive-dark);
+}
+.categoria-texto p { color: var(--muted); margin: 0 0 12px; font-size: 0.95rem; }
+.categoria-texto p strong { color: var(--tan); }
 
 .produtos-grid {
   display: grid;
@@ -269,8 +304,8 @@ img { max-width: 100%; display: block; }
   font-size: 0.9rem;
 }
 
-/* Inteligência / social */
-.inteligencia { padding: 70px 20px; max-width: 1200px; margin: 0 auto; }
+/* Conteúdo de Campo / social */
+.conteudo { padding: 70px 20px; max-width: 1200px; margin: 0 auto; }
 .social-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -348,4 +383,7 @@ img { max-width: 100%; display: block; }
   }
   .nav.open { transform: translateX(0); }
   .contato-grid { flex-direction: column; align-items: flex-start; }
+  .sobre-grid { grid-template-columns: 1fr; }
+  .sobre-texto { padding: 24px; }
+  .categoria-banner { grid-template-columns: 1fr; }
 }

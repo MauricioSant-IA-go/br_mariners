@@ -1,5 +1,5 @@
 // Catálogo real da BR Mariners (exportado da Shopify / CJ Dropshipping em 29/12/2026)
-// 44 produtos reais: nome, preço, categoria (selva/agua/trilha), imagem e SKU do fornecedor
+// 44 produtos reais: nome, preço, categoria (selva/agua/trilha/inteligencia), imagem e SKU do fornecedor
 const PRODUTOS = [
   { nome: 'Kit de Iscas Artificiais para Pesca com Caixa Organizadora', preco: 189.90, categoria: 'agua', imagem: 'https://cdn.shopify.com/s/files/1/0786/7203/5995/files/1618624482314.jpg?v=1795629719', sku: 'CJYE108385401AZ' },
   { nome: 'Canudo com Filtro de Água Portátil para Trilha e Sobrevivência', preco: 159.90, categoria: 'trilha', imagem: 'https://cdn.shopify.com/s/files/1/0786/7203/5995/files/e2845afa-ce53-4dab-9ac6-a4923d210d1a.jpg?v=1795629665', sku: 'CJYDYDYD00265-default' },
@@ -34,9 +34,9 @@ const PRODUTOS = [
   { nome: 'Kit 10 Estacas de Alumínio 18 cm', preco: 81.90, categoria: 'trilha', imagem: 'https://cdn.shopify.com/s/files/1/0786/7203/5995/files/Saa37cd103bb04f11b47473f938525fd6v.webp?v=1790275226', sku: '14:365458#Golden' },
   { nome: 'Barraca Ultraleve Individual 2 Portas Ripstop', preco: 549.90, categoria: 'trilha', imagem: 'https://cdn.shopify.com/s/files/1/0786/7203/5995/files/S77c5da3c5cc34bd3b53ac17fc76a6734Y.webp?v=1790275226', sku: '14:365458#Browrn color' },
   { nome: 'Barraca Ultraleve Camada Única UPF 30+ (1 ou 2 Pessoas)', preco: 377.90, categoria: 'trilha', imagem: 'https://cdn.shopify.com/s/files/1/0786/7203/5995/files/S9ffb5ad7c7cc49bbb31fe57d1ebac1301.webp?v=1790275223', sku: '14:365458#For 1 person' },
-  { nome: 'Multiferramenta Tática 24 em 1', preco: 135.90, categoria: 'selva', imagem: 'https://cdn.shopify.com/s/files/1/0786/7203/5995/files/S03450ee603bf4a4fb2bcbd6c7205e8a4p.webp?v=1790270776', sku: '14:350852#black' },
-  { nome: 'Canivete EDC Compacto em Aço Inox', preco: 83.90, categoria: 'selva', imagem: 'https://cdn.shopify.com/s/files/1/0786/7203/5995/files/Scb5e022a250e4bdb862c2203216655c48.webp?v=1790270776', sku: '14:193' },
-  { nome: 'Pochete Tática MOLLE Compacta', preco: 137.90, categoria: 'selva', imagem: 'https://cdn.shopify.com/s/files/1/0786/7203/5995/files/Sca36985a13a44ee8859cc88eb8ca5d35u.webp?v=1790270776', sku: '14:200004891#EDC Pouch C-Tan' },
+  { nome: 'Multiferramenta Tática 24 em 1', preco: 135.90, categoria: 'inteligencia', imagem: 'https://cdn.shopify.com/s/files/1/0786/7203/5995/files/S03450ee603bf4a4fb2bcbd6c7205e8a4p.webp?v=1790270776', sku: '14:350852#black' },
+  { nome: 'Canivete EDC Compacto em Aço Inox', preco: 83.90, categoria: 'inteligencia', imagem: 'https://cdn.shopify.com/s/files/1/0786/7203/5995/files/Scb5e022a250e4bdb862c2203216655c48.webp?v=1790270776', sku: '14:193' },
+  { nome: 'Pochete Tática MOLLE Compacta', preco: 137.90, categoria: 'inteligencia', imagem: 'https://cdn.shopify.com/s/files/1/0786/7203/5995/files/Sca36985a13a44ee8859cc88eb8ca5d35u.webp?v=1790270776', sku: '14:200004891#EDC Pouch C-Tan' },
   { nome: 'Colete de Hidratação Leve para Trilha', preco: 153.90, categoria: 'trilha', imagem: 'https://cdn.shopify.com/s/files/1/0786/7203/5995/files/S6eec39faddaf49e6bea786ba98f182570.webp?v=1790270775', sku: '14:173#Black N1' },
   { nome: 'Lanterna de Cabeça 9 LEDs Recarregável com Sensor', preco: 144.90, categoria: 'trilha', imagem: 'https://cdn.shopify.com/s/files/1/0786/7203/5995/files/S41db62834dbd43d5854f310a07d9bbfe3.webp?v=1790270774', sku: '136:366#1000mah Rechageable' },
   { nome: 'Caixa de Pesca Dupla Face 14 Divisórias', preco: 62.90, categoria: 'agua', imagem: 'https://cdn.shopify.com/s/files/1/0786/7203/5995/files/S28e492f2a35d4eda86da1dfff605478b5.webp?v=1790270773', sku: '14:1063#large black' },
