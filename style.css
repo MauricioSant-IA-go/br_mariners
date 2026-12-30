@@ -304,6 +304,105 @@ img { max-width: 100%; display: block; }
   font-size: 0.9rem;
 }
 
+/* Indicações de Campo (afiliados Mercado Livre / TikTok) */
+.indicacoes { padding: 40px 20px; max-width: 1200px; margin: 0 auto; background: var(--bg-alt); }
+.indicacoes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+.indicacao-card {
+  position: relative;
+  background: var(--panel);
+  border: 1px dashed var(--tan);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  text-decoration: none;
+  transition: border-color .2s, transform .2s;
+}
+.indicacao-card:hover { border-color: var(--olive-light); transform: translateY(-2px); }
+.indicacao-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background: #fff;
+  display: block;
+}
+.indicacao-desconto {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1;
+  background: var(--whats);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: var(--radius);
+  letter-spacing: 0.02em;
+}
+.indicacao-info {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.indicacao-titulo {
+  font-size: 0.85rem;
+  color: var(--text);
+  line-height: 1.35;
+  margin: 0;
+  flex: 1;
+}
+.indicacao-preco { margin: 0; font-size: 0.9rem; }
+.indicacao-preco .de { color: var(--muted); text-decoration: line-through; font-size: 0.78rem; margin-right: 6px; }
+.indicacao-preco .por { color: var(--olive-light); font-weight: 700; }
+.indicacao-btn {
+  margin-top: auto;
+  text-align: center;
+  color: var(--tan);
+  border: 1px solid var(--tan);
+  padding: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  border-radius: var(--radius);
+}
+.indicacao-tiktok-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1;
+  background: #000;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: var(--radius);
+}
+.indicacao-video-placeholder {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: var(--olive-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.6rem;
+}
+.indicacoes-nota {
+  text-align: center;
+  color: var(--muted);
+  margin-top: 24px;
+  font-size: 0.82rem;
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 /* Conteúdo de Campo / social */
 .conteudo { padding: 40px 20px; max-width: 1200px; margin: 0 auto; }
 .social-grid {
