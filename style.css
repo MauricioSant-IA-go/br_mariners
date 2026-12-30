@@ -418,7 +418,8 @@ img { max-width: 100%; display: block; }
   text-align: center;
 }
 .social-card:hover { border-color: var(--olive-light); }
-.social-icon { font-size: 1.8rem; display: block; margin-bottom: 12px; }
+.social-icon { display: flex; justify-content: center; color: var(--tan); margin-bottom: 12px; }
+.social-icon svg { width: 32px; height: 32px; }
 .social-card h3 { color: var(--tan); font-size: 1rem; margin-bottom: 4px; }
 .social-card p { color: var(--muted); font-size: 0.85rem; margin: 0; }
 
